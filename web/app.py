@@ -1278,7 +1278,7 @@ async def root():
 
 # Mounts registered before route handlers so exact asset paths take priority.
 # /app/assets → hashed Vite bundles (js, css, fonts)
-app.mount("/app/assets", StaticFiles(directory=str(_react_dist / "assets")), name="react-assets")
+app.mount("/app/assets", StaticFiles(directory=str(_react_dist / "assets"), check_dir=False), name="react-assets")
 
 # /charts → generated trade-request chart PNGs (public, so Sendblue MMS can fetch
 # the media_url). check_dir=False so the mount survives a fresh checkout before
