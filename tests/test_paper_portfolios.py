@@ -29,7 +29,7 @@ from tradingagents.portfolio.paper_engine import (
 )
 from tradingagents.portfolio import paper_metrics
 
-ET = ZoneInfo("US/Eastern")
+ET = ZoneInfo("America/New_York")
 T0 = datetime(2026, 7, 6, 10, 0, tzinfo=ET)
 
 

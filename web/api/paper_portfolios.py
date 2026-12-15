@@ -195,7 +195,7 @@ async def get_leaderboard(
         )
         for i, m in enumerate(metrics)
     ]
-    return {"timestamp": datetime.now(ZoneInfo("US/Eastern")).isoformat(),
+    return {"timestamp": datetime.now(ZoneInfo("America/New_York")).isoformat(),
             "sort_by": sort_by, "entries": entries}
 
 
@@ -262,7 +262,7 @@ async def get_portfolio_detail(portfolio_id: str, _user: dict = Depends(get_curr
         raise HTTPException(status_code=404, detail=f"portfolio {portfolio_id} not found")
 
     acc = _load(portfolio_id)
-    now = datetime.now(ZoneInfo("US/Eastern"))
+    now = datetime.now(ZoneInfo("America/New_York"))
 
     def _days_held(entry_ts: str) -> float:
         try:

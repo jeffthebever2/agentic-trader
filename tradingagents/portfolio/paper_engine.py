@@ -29,7 +29,7 @@ from tradingagents.portfolio.paper_compliance import (
     log_compliance_event,
 )
 
-ET = ZoneInfo("US/Eastern")
+ET = ZoneInfo("America/New_York")
 
 # Which sources count as ML / brain / AI for provenance stamping.
 _ML_SOURCES = {"machine_learning", "ml_new", "combined"}
