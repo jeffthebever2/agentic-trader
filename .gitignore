@@ -1,6 +1,9 @@
 node_modules/
 dist/
 logs/
+# `logs/` also matches frontend/src/pages/Logs on case-insensitive filesystems
+# (macOS), which kept the Logs page out of git and broke the CI build.
+!frontend/src/pages/Logs/
 goals.json
 goals.json.tmp
 goals.json.corrupt-*
