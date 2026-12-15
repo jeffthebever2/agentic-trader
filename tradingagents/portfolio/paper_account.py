@@ -172,7 +172,7 @@ class PaperPortfolioAccount:
 
     def __post_init__(self):
         if not self.created_at:
-            self.created_at = datetime.now(ZoneInfo("US/Eastern")).isoformat()
+            self.created_at = datetime.now(ZoneInfo("America/New_York")).isoformat()
         if not self.updated_at:
             self.updated_at = self.created_at
 
@@ -229,7 +229,7 @@ class PaperPortfolioAccount:
             if prev > 0:
                 daily = (equity - prev) / prev * 100.0
         return PaperEquitySnapshot(
-            timestamp=datetime.now(ZoneInfo("US/Eastern")).isoformat(),
+            timestamp=datetime.now(ZoneInfo("America/New_York")).isoformat(),
             portfolio_id=self.portfolio_id,
             cash=round(self.cash, 2),
             settled_cash=round(self.settled_cash, 2),
@@ -307,7 +307,7 @@ class PaperPortfolioAccount:
     def save(self, base_path: Path):
         """Save account state to JSON file (atomic write, fresh updated_at)."""
         base_path.mkdir(parents=True, exist_ok=True)
-        self.updated_at = datetime.now(ZoneInfo("US/Eastern")).isoformat()
+        self.updated_at = datetime.now(ZoneInfo("America/New_York")).isoformat()
         file_path = base_path / f"{self.portfolio_id}.json"
         tmp_path = file_path.with_suffix(".json.tmp")
         with open(tmp_path, "w") as f:

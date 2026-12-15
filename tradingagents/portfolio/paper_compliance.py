@@ -75,7 +75,7 @@ def is_business_day(date: datetime) -> bool:
 
 def get_business_days_ago(days: int) -> datetime:
     """Get datetime for N business days ago."""
-    now = datetime.now(ZoneInfo("US/Eastern"))
+    now = datetime.now(ZoneInfo("America/New_York"))
     count = 0
     while count < days:
         now -= timedelta(days=1)
@@ -151,7 +151,7 @@ def check_gfv_risk(account: PaperPortfolioAccount, ticker: str, side: str, quant
     if side.upper() != "SELL":
         return True, ""
 
-    now = datetime.now(ZoneInfo("US/Eastern"))
+    now = datetime.now(ZoneInfo("America/New_York"))
     # A GFV happens when you sell a position that was itself bought with
     # not-yet-settled proceeds, before it settles. Paper buys only ever spend
     # *settled* cash, so bought_with_unsettled is normally False and this never
@@ -259,7 +259,7 @@ def log_compliance_event(
     details: dict | None = None,
 ) -> PaperComplianceEvent:
     """Log a compliance event (skipped trade, warning, etc.)."""
-    now = datetime.now(ZoneInfo("US/Eastern")).isoformat()
+    now = datetime.now(ZoneInfo("America/New_York")).isoformat()
     event = PaperComplianceEvent(
         timestamp=now,
         portfolio_id=account.portfolio_id,

@@ -1,10 +1,18 @@
 """Tests for tradingagents.qlib_integration"""
+import importlib.util
+
 import numpy as np
 import pandas as pd
 import pytest
 from tradingagents.qlib_integration.adapter import QlibDataAdapter
 from tradingagents.qlib_integration.engine import QlibResearchEngine
 from tradingagents.qlib_integration.smoke import smoke_test
+
+# pyqlib is an optional, heavyweight install (not in pyproject). Tests that
+# assert it is present skip cleanly where it isn't, e.g. in CI.
+requires_qlib = pytest.mark.skipif(
+    importlib.util.find_spec("qlib") is None, reason="pyqlib not installed"
+)
 
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
@@ -90,6 +98,7 @@ def test_normalize_multiindex():
 
 # ── QlibResearchEngine ────────────────────────────────────────────────────────
 
+@requires_qlib
 def test_engine_qlib_available():
     engine = QlibResearchEngine()
     assert engine._qlib_available is True
@@ -124,6 +133,7 @@ def test_run_wf_models_basic():
 
 # ── smoke_test ────────────────────────────────────────────────────────────────
 
+@requires_qlib
 def test_smoke_test_passes():
     result = smoke_test()
     assert result["qlib_installed"] is True

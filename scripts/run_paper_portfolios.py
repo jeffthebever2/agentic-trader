@@ -38,7 +38,7 @@ from tradingagents.portfolio.paper_engine import Candidate, run_all, SIT_OUT_DOW
 from tradingagents.portfolio.paper_configs import all_portfolios  # noqa: E402
 from tradingagents.portfolio.paper_account import PaperPortfolioAccount  # noqa: E402
 
-ET = ZoneInfo("US/Eastern")
+ET = ZoneInfo("America/New_York")
 BASE = ROOT / "tmp" / "paper_portfolios"
 SNAPS = ROOT / "paper_accounts"
 BUNDLE = ROOT / "ml_models" / "latest" / "model_bundle.joblib"
