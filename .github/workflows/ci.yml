@@ -4,6 +4,10 @@ on:
     branches: [main, master]
   pull_request:
 
+# Jobs only read the code. A job that needs more asks for it itself.
+permissions:
+  contents: read
+
 # NOTE: the repo ROOT package.json is the unrelated `ai-orchestrator` CLI. CI must
 # NOT run `npm test`/`npm run build` at the root (that was a false-green — it never
 # ran the Python tests or built the real UI). The real app is: Python package
@@ -51,6 +55,9 @@ jobs:
   secrets-scan:
     name: Secret scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # gitleaks comments on the PR when it finds something
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
